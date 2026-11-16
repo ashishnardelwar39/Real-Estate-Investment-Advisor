@@ -1,0 +1,6 @@
+streamlit
+langchain-core
+langchain
+langchain-openai
+langchain-anthropic
+requests

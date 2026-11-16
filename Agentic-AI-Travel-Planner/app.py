@@ -136,15 +136,20 @@ if submitted:
         try:
             from travel_agent.agent import (AgentConfigError, build_agent,
                                             extract_json_block, run_agent)
-            with st.spinner("The agent is searching flights, hotels, places and weather..."):
-                agent = build_agent(provider, api_key, model_name or None)
-                text, trace = run_agent(agent, build_request_text(form))
-            st.session_state["result"] = {"text": text, "json": extract_json_block(text),
-                                          "trace": trace}
-        except AgentConfigError as exc:
-            st.error(str(exc))
-        except Exception as exc:  # network / auth / model errors from the provider
-            st.error(f"The agent failed: {exc}")
+        except ImportError as exc:  # LangChain / provider packages missing from requirements.txt
+            st.error(f"The AI agent dependencies are not installed: {exc}. "
+                     "Add them to requirements.txt, or switch to the rule-based planner.")
+        else:
+            try:
+                with st.spinner("The agent is searching flights, hotels, places and weather..."):
+                    agent = build_agent(provider, api_key, model_name or None)
+                    text, trace = run_agent(agent, build_request_text(form))
+                st.session_state["result"] = {"text": text, "json": extract_json_block(text),
+                                              "trace": trace}
+            except AgentConfigError as exc:
+                st.error(str(exc))
+            except Exception as exc:  # network / auth / model errors from the provider
+                st.error(f"The agent failed: {exc}")
 
 # ------------------------------- Output ----------------------------------- #
 result = st.session_state.get("result")

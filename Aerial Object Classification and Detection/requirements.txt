@@ -1,0 +1,8 @@
+
+
+streamlit==1.41.1
+tensorflow==2.21.0
+numpy>=1.26.0,<2.2
+pillow
+ultralytics
+opencv-python-headless

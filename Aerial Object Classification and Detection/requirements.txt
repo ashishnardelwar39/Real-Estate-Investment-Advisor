@@ -1,7 +1,6 @@
+
 streamlit==1.49.1
-tensorflow==2.21.0
-numpy>=1.26.0,<2.2
+ultralytics==8.3.0
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
 pillow
-ultralytics
-opencv-python-headless
-protobuf>=6.31.1,<8

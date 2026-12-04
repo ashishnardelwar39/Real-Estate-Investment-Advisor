@@ -1,2 +1,0 @@
-Aerial[[:space:]]Object[[:space:]]Classification[[:space:]]and[[:space:]]Detection/models/*.keras filter=lfs diff=lfs merge=lfs -text
-models/*.keras filter=lfs diff=lfs merge=lfs -text
